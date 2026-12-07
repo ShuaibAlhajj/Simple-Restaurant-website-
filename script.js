@@ -300,6 +300,27 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // Modal Focus Trapping
+    modal.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') {
+            const focusables = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+            if (focusables.length === 0) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey) {
+                if (document.activeElement === first) {
+                    last.focus();
+                    e.preventDefault();
+                }
+            } else {
+                if (document.activeElement === last) {
+                    first.focus();
+                    e.preventDefault();
+                }
+            }
+        }
+    });
+
     closeModal.addEventListener('click', hideModal);
 
     window.addEventListener('click', (e) => {
